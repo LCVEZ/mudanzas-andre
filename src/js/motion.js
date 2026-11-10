@@ -57,3 +57,21 @@ export function initSmoothLinks() {
     target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth' });
   });
 }
+
+export function initReviewRail() {
+  const rail = document.querySelector('.review-rail');
+  if (!rail) return;
+
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      rail.querySelectorAll('img').forEach((image) => {
+        image.loading = 'eager';
+      });
+      observer.disconnect();
+    },
+    { rootMargin: '800px 0px' },
+  );
+
+  observer.observe(rail);
+}

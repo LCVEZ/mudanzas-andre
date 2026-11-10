@@ -37,10 +37,11 @@
   display: flex;
   gap: 1rem;
   width: max-content;
-  animation: ticker 55s linear infinite;
+  animation: ticker 95s linear infinite;
 }
 
 .review-rail:hover .review-rail__track,
+.review-rail:active .review-rail__track,
 .review-rail:focus-within .review-rail__track {
   animation-play-state: paused;
 }
@@ -390,7 +391,6 @@
 }
 
 @media (width >= 640px) {
-  .grid--2,
   .grid--3 {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -602,12 +602,6 @@
   animation: pulse-ring 2.4s ease-out infinite;
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
-}
-
 @property --floor {
   syntax: '<integer>';
   inherits: true;
@@ -725,5 +719,11 @@
 
   .card--wide {
     grid-column: span 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .review-rail {
+    overflow-x: auto;
   }
 }
