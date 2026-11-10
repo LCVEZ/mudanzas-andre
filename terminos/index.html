@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Términos y condiciones | Fletes André</title>
+    <meta
+      name="description"
+      content="Condiciones de uso del sitio y de los presupuestos de Fletes André."
+    />
+    <link rel="canonical" href="{{ siteUrl }}/terminos/" />
+    <meta name="theme-color" content="#0b2a5b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      document.documentElement.classList.add('js');
+      try {
+        var theme = localStorage.getItem('theme');
+        if (theme) document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body class="page-simple">
+    <main class="container prose">
+      <p><a href="/">Volver al inicio</a></p>
+      <h1>Términos y condiciones</h1>
+
+      <h2>Sobre este sitio</h2>
+      <p>
+        Este sitio pertenece a Fletes André, con domicilio en {{ addressShort }}. Sirve para conocer
+        nuestros servicios y pedir presupuesto. Al usarlo aceptás estas condiciones.
+      </p>
+
+      <h2>Presupuestos</h2>
+      <p>
+        El pedido de presupuesto es sin cargo y no te obliga a contratar. El presupuesto se arma con
+        los datos que nos indiques, por lo que puede cambiar si el trabajo real es distinto de lo
+        informado, por ejemplo en cantidad de muebles, accesos, pisos o fechas.
+      </p>
+
+      <h2>Contratación</h2>
+      <p>
+        El servicio queda contratado cuando acordamos con vos el trabajo, la fecha y el precio. Este
+        sitio no procesa pagos ni confirma reservas de forma automática.
+      </p>
+
+      <h2>Lo que necesitamos de vos</h2>
+      <p>
+        Te pedimos información completa y correcta sobre lo que hay que mover y sobre los lugares de
+        carga y descarga. Si el edificio exige permisos o reglas especiales para mudanzas o trabajos
+        por balcón, avisanos antes del servicio.
+      </p>
+
+      <h2>Contenido del sitio</h2>
+      <p>
+        Los textos, el diseño y las marcas de este sitio son de Fletes André o de sus titulares. No
+        pueden copiarse ni usarse sin autorización. Las opiniones publicadas pertenecen a sus
+        autores.
+      </p>
+
+      <h2>Disponibilidad</h2>
+      <p>
+        Hacemos lo posible para que el sitio funcione siempre y su información esté actualizada,
+        pero puede tener interrupciones o errores. Ante cualquier duda, consultanos por WhatsApp o
+        por teléfono.
+      </p>
+
+      <h2>Tus datos</h2>
+      <p>
+        El tratamiento de tus datos se explica en la
+        <a href="/privacidad/">política de privacidad</a>.
+      </p>
+
+      <h2>Ley aplicable y consultas</h2>
+      <p>
+        Estas condiciones se rigen por las leyes de la República Argentina, incluida la Ley 24.240
+        de Defensa del Consumidor, y no limitan los derechos que esa ley te reconoce. Podés
+        escribirnos a
+        <a href="mailto:{{ emailContact }}">{{ emailContact }}</a>.
+      </p>
+    </main>
+  </body>
+</html>
