@@ -47,7 +47,7 @@ Si cambia el script de tema incluido en `<head>`, hay que actualizar su hash en 
 
 ## Medición
 
-Google Analytics 4, Microsoft Clarity y el Píxel de Meta se administran desde Google Tag Manager, que carga tras la primera interacción o a los pocos segundos. El contenedor se define en `VITE_GTM_ID` (ver `.env.example`). Si la variable está vacía, no se carga ninguna etiqueta.
+Google Analytics 4, Microsoft Clarity y el Píxel de Meta se administran desde Google Tag Manager, que carga tras la primera interacción o a los pocos segundos. El contenedor se define en `VITE_GTM_ID`, dentro de `.env.production`. En desarrollo la variable está vacía y no se carga ninguna etiqueta.
 
 | Evento           | Cuándo se dispara             |
 | ---------------- | ----------------------------- |
@@ -61,6 +61,6 @@ Cada evento lleva un `event_id` para deduplicar con la API de Conversiones de Me
 
 **Vista previa:** Cloudflare Pages, con `npm run build` como comando y `dist` como carpeta de salida. Las URL `*.pages.dev` se sirven con `noindex`.
 
-**Producción:** el flujo `Deploy to Hostinger` publica `dist/` por SSH y se ejecuta manualmente desde GitHub Actions. Usa los secretos `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PRIVATE_KEY` y `SSH_TARGET_DIR`, y la variable `GTM_ID`.
+**Producción:** el flujo `Deploy to Hostinger` publica `dist/` por SSH y se ejecuta manualmente desde GitHub Actions. Usa los secretos `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PRIVATE_KEY` y `SSH_TARGET_DIR`.
 
 La política de seguridad de contenido se publica en modo `Report-Only`. Una vez verificadas las etiquetas en producción, puede pasar a modo obligatorio.

@@ -17,8 +17,6 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-        env:
-          VITE_GTM_ID: ${{ vars.GTM_ID }}
       - name: Configure SSH
         run: |
           install -m 700 -d ~/.ssh
