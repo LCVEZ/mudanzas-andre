@@ -1,0 +1,307 @@
+.hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--header-height) - var(--action-bar-height));
+  padding-block: 2rem 3rem;
+  overflow: hidden;
+  background:
+    radial-gradient(40rem 28rem at 85% 30%, var(--color-glow), transparent 70%), var(--color-bg);
+}
+
+.hero__grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero__lead {
+  max-width: 38rem;
+  color: var(--color-muted);
+  font-size: 1.15rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-block: 1.5rem;
+}
+
+.hero__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.hero__facts li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero__facts strong {
+  color: var(--color-text);
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 99px;
+  background: var(--color-surface);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.live-pill__dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-live);
+}
+
+.live-pill__dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-live);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+.h1-kicker {
+  display: block;
+  margin-bottom: 0.6rem;
+  color: var(--color-accent);
+  font-size: clamp(1rem, 0.85rem + 0.5vw, 1.4rem);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.mark {
+  position: relative;
+  display: inline-block;
+  color: var(--color-accent);
+}
+
+.mark::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0.02em;
+  height: 0.08em;
+  border-radius: 99px;
+  background: currentcolor;
+  transform-origin: left;
+  animation: draw-line 0.9s 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero__scene {
+  position: relative;
+  width: 100%;
+  max-width: min(100%, 78svh);
+  aspect-ratio: 480 / 500;
+  margin-inline: auto;
+}
+
+.scene-base {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene-building {
+  fill: var(--color-scene-building);
+}
+
+.scene-windows {
+  fill: var(--color-scene-window);
+}
+
+.scene-balcony {
+  fill: var(--color-brand);
+  stroke: var(--color-brand);
+  stroke-width: 3;
+}
+
+.scene-arm,
+.scene-ground {
+  fill: none;
+  stroke: var(--color-brand);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.scene-ground {
+  stroke: var(--color-border);
+  stroke-width: 3;
+}
+
+.scene-pulley {
+  fill: var(--color-accent);
+}
+
+.scene-cloud {
+  position: absolute;
+  fill: var(--color-scene-building);
+  animation: cloud-drift 16s ease-in-out infinite alternate;
+}
+
+.scene-cloud--a {
+  top: 14%;
+  left: 6.2%;
+  width: 14.2%;
+}
+
+.scene-cloud--b {
+  top: 34.4%;
+  left: 0.8%;
+  width: 10.4%;
+  animation-duration: 22s;
+  animation-direction: alternate-reverse;
+}
+
+.scene-rope {
+  position: absolute;
+  top: 11.6%;
+  left: 32.24%;
+  width: 0.52%;
+  height: 52.4%;
+  background: var(--color-accent);
+  transform-origin: top;
+  will-change: transform;
+  animation: rope-hoist 7s ease-in-out infinite alternate;
+}
+
+.scene-load {
+  position: absolute;
+  top: 63.2%;
+  left: 18.75%;
+  width: 27.5%;
+  height: 16.8%;
+  will-change: transform;
+  animation: load-hoist 7s ease-in-out infinite alternate;
+}
+
+.scene-sway {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 5%;
+  will-change: transform;
+  animation: sway 3.2s ease-in-out infinite alternate;
+}
+
+.scene-sling {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+}
+
+.scene-sofa {
+  fill: #2f62a8;
+}
+
+.scene-sofa-seat {
+  fill: #244f8c;
+}
+
+.scene-wrap {
+  fill: none;
+  stroke: rgb(255 255 255 / 45%);
+  stroke-width: 2;
+}
+
+.scene-truck {
+  fill: var(--color-brand);
+}
+
+.scene-wheel {
+  fill: var(--color-text);
+}
+
+@keyframes load-hoist {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(-259.5%);
+  }
+}
+
+@keyframes rope-hoist {
+  from {
+    transform: scaleY(1);
+  }
+
+  to {
+    transform: scaleY(0.1679);
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.4deg);
+  }
+
+  to {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes cloud-drift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(160%);
+  }
+}
+
+@keyframes pulse-ring {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (width >= 560px) {
+  .hero__actions {
+    flex-direction: row;
+  }
+}
+
+@media (width >= 900px) {
+  .hero {
+    min-height: calc(100svh - var(--header-height));
+    padding-block: 3rem;
+  }
+
+  .hero__grid {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 3rem;
+  }
+}
