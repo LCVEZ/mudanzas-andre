@@ -52,7 +52,7 @@ const tokens = {
   phoneDisplay: business.mobile.display,
   phoneHref: business.mobile.href,
   ratingCount: String(business.rating.count),
-  ratingCountTarget: String(business.rating.value),
+  ratingNumber: String(business.rating.value),
   ratingValue: business.rating.value.toLocaleString('es-AR', { minimumFractionDigits: 1 }),
   reviews: renderReviews({ hidden: false }),
   reviewsClone: renderReviews({ hidden: true }),
