@@ -6,6 +6,7 @@ import { validateQuote } from './validation.js';
 
 const STEP_FIELDS = [['service'], ['origin', 'destination', 'date'], ['name']];
 const FIELDS = [...STEP_FIELDS.flat(), 'details'];
+const HEADER_OFFSET_PX = 80;
 
 function localIsoDate(date = new Date()) {
   const offsetMs = date.getTimezoneOffset() * 60_000;
@@ -66,7 +67,12 @@ export function initQuoteForm() {
     counter.textContent = `Paso ${index + 1} de ${steps.length}`;
     bar.style.transform = `scaleX(${(index + 1) / steps.length})`;
 
-    if (moveFocus) steps[index].focus({ preventScroll: true });
+    if (!moveFocus) return;
+
+    steps[index].focus({ preventScroll: true });
+    if (form.getBoundingClientRect().top < HEADER_OFFSET_PX) {
+      form.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   const stepIsValid = () => {
