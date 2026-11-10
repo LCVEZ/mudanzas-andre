@@ -70,6 +70,16 @@ ol {
   outline-offset: 2px;
 }
 
+.theme-fading,
+.theme-fading * {
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    fill 0.3s ease,
+    stroke 0.3s ease !important;
+}
+
 .sprite {
   display: none;
 }
@@ -145,10 +155,6 @@ ol {
 .button--ghost {
   border-color: var(--color-border);
   color: var(--color-text);
-}
-
-.button--block {
-  width: 100%;
 }
 
 .brand {

@@ -1,4 +1,5 @@
 const STORAGE_KEY = 'theme';
+const FADE_MS = 320;
 const root = document.documentElement;
 const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -13,18 +14,11 @@ function persist(theme) {
   }
 }
 
-function revealFrom(button, transition) {
-  const { left, top, width, height } = button.getBoundingClientRect();
-  const x = left + width / 2;
-  const y = top + height / 2;
-  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+function fadeColors() {
+  if (reducedMotion.matches) return;
 
-  transition.ready.then(() => {
-    root.animate(
-      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-      { duration: 480, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' },
-    );
-  });
+  root.classList.add('theme-fading');
+  setTimeout(() => root.classList.remove('theme-fading'), FADE_MS);
 }
 
 export function initThemeToggle() {
@@ -40,19 +34,12 @@ export function initThemeToggle() {
     );
   };
 
-  const toggle = () => {
+  button.addEventListener('click', () => {
     const next = currentTheme() === 'dark' ? 'light' : 'dark';
+    fadeColors();
     root.dataset.theme = next;
     persist(next);
     render();
-  };
-
-  button.addEventListener('click', () => {
-    if (document.startViewTransition && !reducedMotion.matches) {
-      revealFrom(button, document.startViewTransition(toggle));
-    } else {
-      toggle();
-    }
   });
 
   darkScheme.addEventListener('change', render);
