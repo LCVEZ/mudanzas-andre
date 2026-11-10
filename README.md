@@ -1,7 +1,66 @@
-# Mudanzas Andre
+# Fletes André
 
-Sitio web de Fletes André: landing page estática para solicitar presupuestos por WhatsApp.
+Sitio web de [Fletes André](https://www.fletesandre.com.ar): mudanzas, fletes y ascenso de muebles por balcón en CABA y GBA. Es un sitio estático sin backend. El formulario de presupuesto arma un mensaje y lo abre en WhatsApp, por lo que no se almacenan datos personales.
 
-## Estado
+## Stack
 
-En desarrollo.
+- HTML semántico, CSS y JavaScript con módulos ES, sin frameworks.
+- [Vite](https://vite.dev) para el empaquetado, y [Beasties](https://github.com/danielroe/beasties) para incluir el CSS crítico en línea.
+- ESLint, Stylelint y Prettier para la calidad del código, y Vitest para las pruebas.
+- GitHub Actions para integración continua y despliegue.
+
+## Desarrollo
+
+Requiere Node.js 22 o superior.
+
+```bash
+npm ci
+npm run dev
+```
+
+| Comando           | Descripción                      |
+| ----------------- | -------------------------------- |
+| `npm run dev`     | Servidor de desarrollo           |
+| `npm run build`   | Compila el sitio en `dist/`      |
+| `npm run preview` | Sirve la compilación local       |
+| `npm test`        | Ejecuta las pruebas unitarias    |
+| `npm run lint`    | Revisa JavaScript, CSS y formato |
+| `npm run format`  | Aplica el formato de Prettier    |
+
+## Estructura
+
+```text
+build/          Plugin de plantillas de Vite y datos estructurados
+public/         Archivos servidos sin procesar (cabeceras, SEO, íconos)
+scripts/        Pasos posteriores a la compilación
+src/data/       Datos del negocio, zonas, preguntas frecuentes y reseñas
+src/js/         Módulos de interfaz, formulario y medición
+src/styles/     Tokens de diseño y estilos por área
+tests/          Pruebas unitarias
+```
+
+## Editar el contenido
+
+Los datos que se repiten en el sitio viven en `src/data/`. Las marcas `{{ token }}` del HTML se resuelven al compilar desde `build/site-template.js`, y una marca desconocida interrumpe la compilación.
+
+Si cambia el script de tema incluido en `<head>`, hay que actualizar su hash en `public/_headers` y `public/.htaccess`. `npm test` falla mientras no coincidan.
+
+## Medición
+
+Google Analytics 4, Microsoft Clarity y el Píxel de Meta se administran desde Google Tag Manager, que carga tras la primera interacción o a los pocos segundos. El contenedor se define en `VITE_GTM_ID` (ver `.env.example`). Si la variable está vacía, no se carga ninguna etiqueta.
+
+| Evento           | Cuándo se dispara             |
+| ---------------- | ----------------------------- |
+| `generate_lead`  | Envío del formulario          |
+| `click_whatsapp` | Clic en un enlace de WhatsApp |
+| `click_llamar`   | Clic en un enlace telefónico  |
+
+Cada evento lleva un `event_id` para deduplicar con la API de Conversiones de Meta.
+
+## Despliegue
+
+**Vista previa:** Cloudflare Pages, con `npm run build` como comando y `dist` como carpeta de salida. Las URL `*.pages.dev` se sirven con `noindex`.
+
+**Producción:** el flujo `Deploy to Hostinger` publica `dist/` por SSH y se ejecuta manualmente desde GitHub Actions. Usa los secretos `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PRIVATE_KEY` y `SSH_TARGET_DIR`, y la variable `GTM_ID`.
+
+La política de seguridad de contenido se publica en modo `Report-Only`. Una vez verificadas las etiquetas en producción, puede pasar a modo obligatorio.
