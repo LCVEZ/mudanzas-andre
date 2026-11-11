@@ -17,7 +17,7 @@
 
 ## Zonas
 
-Todos los barrios de CABA y los partidos del Gran Buenos Aires.
+Todos los barrios de CABA y estas localidades del Gran Buenos Aires: Avellaneda, Banfield, Carapachay, Caseros, Castelar, Ciudad Jardín, Ciudadela, Don Torcuato, El Palomar, Haedo, Hurlingham, Ituzaingó, La Matanza, Lanús, Lomas de Zamora, Martínez, Merlo, Morón, Munro, Muñiz, Olivos, Pablo Podestá, Quilmes, Ramos Mejía, Sáenz Peña, San Fernando, San Isidro, San Martín, San Miguel, Santos Lugares, Sarandí, Tigre, Tres de Febrero, Vicente López, Villa Adelina, Villa Ballester, Villa Bosch, Villa Domínico, Villa Luzuriaga, Villa Lynch, Villa Madero, Villa Maipú, Villa Martelli, Wilde.
 
 ## Enlaces
 

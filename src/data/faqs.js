@@ -11,7 +11,8 @@ export const faqs = [
   },
   {
     question: '¿En qué zonas trabajan?',
-    answer: 'Trabajamos en todos los barrios de CABA y en los partidos del Gran Buenos Aires.',
+    answer:
+      'Trabajamos en todos los barrios de CABA y en localidades del oeste, norte y sur del Gran Buenos Aires. La lista completa está en la sección Dónde trabajamos.',
   },
   {
     question: '¿Desarman y arman los muebles?',
