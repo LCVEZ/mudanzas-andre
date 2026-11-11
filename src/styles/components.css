@@ -29,21 +29,54 @@
 }
 
 .review-rail {
-  overflow: hidden;
+  overflow-x: auto;
   padding-block: 0.5rem;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.review-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.review-rail.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }
 
 .review-rail__track {
   display: flex;
   gap: 1rem;
   width: max-content;
-  animation: ticker 340s linear infinite;
 }
 
-.review-rail:hover .review-rail__track,
-.review-rail:active .review-rail__track,
-.review-rail:focus-within .review-rail__track {
-  animation-play-state: paused;
+.review-rail__track img {
+  pointer-events: none;
+}
+
+.review-rail__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.review-rail__button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 50%;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.review-rail__button:hover {
+  background: rgb(255 255 255 / 12%);
 }
 
 .review {
@@ -698,11 +731,5 @@
 
   .card--wide {
     grid-column: span 2;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .review-rail {
-    overflow-x: auto;
   }
 }

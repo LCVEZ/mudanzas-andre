@@ -396,8 +396,26 @@
             </div>
           </div>
         </div>
-        <div class="review-rail">
+        <div class="review-rail" data-review-rail>
           <div class="review-rail__track">{{ reviews }}{{ reviewsClone }}</div>
+        </div>
+        <div class="container review-rail__controls">
+          <button
+            class="review-rail__button"
+            type="button"
+            data-rail-step="-1"
+            aria-label="Reseña anterior"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left" /></svg>
+          </button>
+          <button
+            class="review-rail__button"
+            type="button"
+            data-rail-step="1"
+            aria-label="Reseña siguiente"
+          >
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg>
+          </button>
         </div>
       </section>
 

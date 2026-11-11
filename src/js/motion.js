@@ -58,10 +58,10 @@ export function initSmoothLinks() {
   });
 }
 
-export function initReviewRail() {
-  const rail = document.querySelector('.review-rail');
-  if (!rail) return;
+const RAIL_SPEED_PX_PER_S = 30;
+const RAIL_RESUME_DELAY_MS = 4000;
 
+function preloadRailImages(rail) {
   const observer = new IntersectionObserver(
     ([entry]) => {
       if (!entry.isIntersecting) return;
@@ -72,6 +72,101 @@ export function initReviewRail() {
     },
     { rootMargin: '800px 0px' },
   );
-
   observer.observe(rail);
+}
+
+function enableMouseDrag(rail, onDrag) {
+  let startX = 0;
+  let startScroll = 0;
+
+  rail.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse') return;
+    event.preventDefault();
+    startX = event.clientX;
+    startScroll = rail.scrollLeft;
+    rail.classList.add('is-dragging');
+    rail.setPointerCapture(event.pointerId);
+    onDrag();
+  });
+
+  rail.addEventListener('pointermove', (event) => {
+    if (!rail.classList.contains('is-dragging')) return;
+    rail.scrollLeft = startScroll - (event.clientX - startX);
+  });
+
+  const stop = () => rail.classList.remove('is-dragging');
+  rail.addEventListener('pointerup', stop);
+  rail.addEventListener('pointercancel', stop);
+}
+
+export function initReviewRail() {
+  const rail = document.querySelector('[data-review-rail]');
+  if (!rail) return;
+
+  const track = rail.firstElementChild;
+  const loopWidth = () => track.scrollWidth / 2;
+  const cardStep = () => track.firstElementChild.getBoundingClientRect().width + 16;
+
+  let position = 0;
+  let paused = reducedMotion.matches;
+  let visible = false;
+  let lastFrame = performance.now();
+  let resumeTimer;
+
+  const keepInLoop = () => {
+    const width = loopWidth();
+    if (rail.scrollLeft >= width) rail.scrollLeft -= width;
+    else if (rail.scrollLeft < 1) rail.scrollLeft += width;
+  };
+
+  const pause = () => {
+    paused = true;
+    clearTimeout(resumeTimer);
+  };
+
+  const resumeLater = () => {
+    clearTimeout(resumeTimer);
+    if (reducedMotion.matches) return;
+    resumeTimer = setTimeout(() => {
+      position = rail.scrollLeft;
+      paused = false;
+    }, RAIL_RESUME_DELAY_MS);
+  };
+
+  const tick = (now) => {
+    const elapsed = Math.min(now - lastFrame, 64);
+    lastFrame = now;
+    if (visible && !paused) {
+      position = (position + (RAIL_SPEED_PX_PER_S * elapsed) / 1000) % loopWidth();
+      rail.scrollLeft = position;
+    }
+    requestAnimationFrame(tick);
+  };
+
+  preloadRailImages(rail);
+  enableMouseDrag(rail, pause);
+
+  rail.addEventListener('scroll', () => paused && keepInLoop(), { passive: true });
+  ['touchstart', 'wheel', 'focusin', 'mouseenter'].forEach((type) =>
+    rail.addEventListener(type, pause, { passive: true }),
+  );
+  ['touchend', 'pointerup', 'mouseleave', 'focusout'].forEach((type) =>
+    rail.addEventListener(type, resumeLater, { passive: true }),
+  );
+  rail.addEventListener('wheel', resumeLater, { passive: true });
+
+  document.querySelectorAll('[data-rail-step]').forEach((button) =>
+    button.addEventListener('click', () => {
+      pause();
+      keepInLoop();
+      rail.scrollBy({ left: Number(button.dataset.railStep) * cardStep(), behavior: 'smooth' });
+      resumeLater();
+    }),
+  );
+
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+  }).observe(rail);
+
+  requestAnimationFrame(tick);
 }
