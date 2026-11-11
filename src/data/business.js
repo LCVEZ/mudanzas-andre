@@ -1,5 +1,5 @@
 export const business = {
-  name: 'Fletes André',
+  name: 'Mudanzas André',
   url: 'https://www.fletesandre.com.ar',
   description:
     'Mudanzas, fletes, guardamuebles y ascenso y descenso de muebles por balcón en CABA y Gran Buenos Aires.',
