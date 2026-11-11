@@ -197,6 +197,32 @@
   gap: 2rem;
 }
 
+.work-gallery {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+.work-gallery__item {
+  margin: 0;
+}
+
+.work-gallery__item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.work-gallery__item figcaption {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
 .checklist {
   display: grid;
   margin-block: 1.5rem;
@@ -429,6 +455,10 @@
 }
 
 @media (width >= 640px) {
+  .work-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .grid--3 {
     grid-template-columns: repeat(2, 1fr);
   }
