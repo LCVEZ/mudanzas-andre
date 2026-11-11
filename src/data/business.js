@@ -5,6 +5,7 @@ export const business = {
     'Mudanzas, guardamuebles y ascenso y descenso de muebles por balcón, terraza o ventana en CABA y Gran Buenos Aires.',
   whatsapp: '5491169356292',
   mobile: { display: '11 6935-6292', href: 'tel:+5491169356292', e164: '+5491169356292' },
+  email: 'contacto@mudanzasandre.com.ar',
   address: {
     street: 'Carlos Calvo 2953',
     postalCode: 'C1230AAW',

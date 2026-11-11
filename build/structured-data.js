@@ -15,6 +15,7 @@ export function createStructuredData({ business, zones, faqs }) {
         url: business.url,
         image: `${business.url}/og-image.png`,
         telephone: business.mobile.e164,
+        email: business.email,
         address: {
           '@type': 'PostalAddress',
           streetAddress: business.address.street,

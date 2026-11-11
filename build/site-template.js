@@ -50,6 +50,7 @@ const renderReviews = ({ hidden }) =>
 const tokens = {
   addressShort: business.address.short,
   description: business.description,
+  email: business.email,
   faqs: renderFaqs(),
   instagramUrl: business.instagramUrl,
   mapsUrl: business.mapsUrl,
