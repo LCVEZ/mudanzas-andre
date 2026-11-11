@@ -663,7 +663,7 @@
 
 @keyframes progress {
   to {
-    transform: scaleX(1);
+    transform: translateX(0);
   }
 }
 
@@ -701,8 +701,9 @@
     display: block;
     height: 3px;
     background: var(--color-accent);
-    transform: scaleX(0);
-    transform-origin: left;
+    pointer-events: none;
+    transform: translateX(-100%);
+    will-change: transform;
     animation: progress linear both;
     animation-timeline: scroll(root);
   }
