@@ -184,26 +184,6 @@
   color: var(--color-whatsapp);
 }
 
-.fleet {
-  display: grid;
-  gap: 1rem;
-}
-
-.fleet li {
-  display: grid;
-  align-content: start;
-  gap: 0.15rem;
-}
-
-.fleet strong {
-  font-size: 1.25rem;
-  font-weight: 900;
-}
-
-.fleet span {
-  color: var(--color-muted);
-}
-
 .rating {
   display: flex;
   align-items: center;
@@ -420,10 +400,6 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .fleet {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
   .zones ul {
     columns: 3;
   }
@@ -566,29 +542,6 @@
   fill: var(--color-accent);
   transform-box: fill-box;
   transform-origin: top;
-}
-
-.fleet__bar {
-  display: block;
-  height: 6px;
-  margin-top: 0.75rem;
-  border-radius: 99px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 0.9s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.reveal.is-visible .fleet__bar--1 {
-  transform: scaleX(0.33);
-}
-
-.reveal.is-visible .fleet__bar--2 {
-  transform: scaleX(0.66);
-}
-
-.reveal.is-visible .fleet__bar--3 {
-  transform: scaleX(1);
 }
 
 .reviews-head {

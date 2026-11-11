@@ -218,14 +218,6 @@
   stroke-width: 2;
 }
 
-.scene-truck {
-  fill: var(--color-brand);
-}
-
-.scene-wheel {
-  fill: var(--color-text);
-}
-
 @keyframes load-hoist {
   from {
     transform: translateY(0);

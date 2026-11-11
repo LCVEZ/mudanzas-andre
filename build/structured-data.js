@@ -15,7 +15,6 @@ export function createStructuredData({ business, zones, faqs }) {
         url: business.url,
         image: `${business.url}/og-image.png`,
         telephone: business.mobile.e164,
-        email: business.emails.contact,
         address: {
           '@type': 'PostalAddress',
           streetAddress: business.address.street,
@@ -26,8 +25,8 @@ export function createStructuredData({ business, zones, faqs }) {
         openingHoursSpecification: {
           '@type': 'OpeningHoursSpecification',
           dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-          opens: '00:00',
-          closes: '23:59',
+          opens: business.hours.opens,
+          closes: business.hours.closes,
         },
         sameAs: [business.instagramUrl],
         areaServed,
