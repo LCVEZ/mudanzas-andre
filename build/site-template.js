@@ -24,19 +24,27 @@ const renderTicker = () =>
 
 const stars = '<svg class="icon"><use href="#i-star" /></svg>'.repeat(5);
 
+const renderReviewMedia = ({ author, photo, alt }, hidden) => {
+  if (!photo) return `<span class="review__initial" aria-hidden="true">${author[0]}</span>`;
+
+  const base = `/src/assets/reviews/${photo}`;
+  return `<img src="${base}-840.webp" srcset="${base}-420.webp 420w, ${base}-840.webp 840w" sizes="(width >= 900px) 26rem, 82vw" width="840" height="630" loading="lazy" decoding="async" alt="${hidden ? '' : alt}" />`;
+};
+
 const renderReviews = ({ hidden }) =>
   reviews
-    .map(({ author, photo, alt, text }) => {
-      const base = `/src/assets/reviews/${photo}`;
-      return `<blockquote class="review"${hidden ? ' aria-hidden="true"' : ''}>
-        <img src="${base}-840.webp" srcset="${base}-420.webp 420w, ${base}-840.webp 840w" sizes="(width >= 900px) 26rem, 82vw" width="840" height="630" loading="lazy" decoding="async" alt="${hidden ? '' : alt}" />
+    .map(
+      (
+        review,
+      ) => `<blockquote class="review${review.photo ? '' : ' review--text'}"${hidden ? ' aria-hidden="true"' : ''}>
+        ${renderReviewMedia(review, hidden)}
         <div class="review__body">
           <div class="review__stars" aria-hidden="true">${stars}</div>
-          <p>${text}</p>
-          <footer>${author}, en Google Maps</footer>
+          <p>${review.text}</p>
+          <footer>${review.author}, en Google Maps</footer>
         </div>
-      </blockquote>`;
-    })
+      </blockquote>`,
+    )
     .join('');
 
 const tokens = {
