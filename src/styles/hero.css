@@ -218,6 +218,118 @@
   stroke-width: 2;
 }
 
+.truck-body {
+  fill: var(--color-brand);
+}
+
+.truck-panel {
+  fill: none;
+  stroke: rgb(255 255 255 / 18%);
+  stroke-width: 2;
+}
+
+.truck-stripe {
+  fill: var(--color-accent);
+}
+
+.truck-window {
+  fill: var(--color-scene-window);
+}
+
+.truck-light {
+  fill: #f5b942;
+}
+
+.truck-chassis,
+.truck-tire {
+  fill: #1b2433;
+}
+
+.truck-hub {
+  fill: var(--color-scene-building);
+}
+
+.scene-road {
+  position: absolute;
+  top: 97.6%;
+  left: 0;
+  width: 52%;
+  height: 0.8%;
+  overflow: hidden;
+}
+
+.scene-road i {
+  display: block;
+  width: 200%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, var(--color-muted) 0 18px, transparent 18px 36px);
+  opacity: 0.45;
+  will-change: transform;
+  animation: road-scroll 0.9s linear infinite;
+}
+
+.scene-vehicle {
+  position: absolute;
+  top: 80%;
+  left: 0;
+  width: 36.25%;
+  height: 17%;
+}
+
+.vehicle-body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  animation: vehicle-bounce 0.45s ease-in-out infinite alternate;
+}
+
+.vehicle-wheel {
+  position: absolute;
+  top: 63.5%;
+  width: 16.1%;
+  height: 32.9%;
+  will-change: transform;
+  animation: wheel-spin 0.7s linear infinite;
+}
+
+.vehicle-wheel--rear {
+  left: 12.64%;
+}
+
+.vehicle-wheel--front {
+  left: 75.86%;
+}
+
+.truck-spokes {
+  fill: none;
+  stroke: #1b2433;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.truck-shadow {
+  fill: var(--color-border);
+}
+
+@keyframes road-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes vehicle-bounce {
+  to {
+    transform: translateY(-1.5%);
+  }
+}
+
+@keyframes wheel-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
 @keyframes load-hoist {
   from {
     transform: translateY(0);
