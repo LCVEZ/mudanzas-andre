@@ -60,6 +60,7 @@ export function initSmoothLinks() {
 
 const RAIL_SPEED_PX_PER_S = 30;
 const RAIL_RESUME_DELAY_MS = 4000;
+const RAIL_SETTLE_MS = 150;
 
 function preloadRailImages(rail) {
   const observer = new IntersectionObserver(
@@ -137,7 +138,8 @@ export function initReviewRail() {
     lastFrame = now;
     if (visible && !paused) {
       position = (position + (RAIL_SPEED_PX_PER_S * elapsed) / 1000) % loopWidth();
-      rail.scrollLeft = position;
+      const next = Math.round(position);
+      if (next !== rail.scrollLeft) rail.scrollLeft = next;
     }
     requestAnimationFrame(tick);
   };
@@ -145,14 +147,35 @@ export function initReviewRail() {
   preloadRailImages(rail);
   enableMouseDrag(rail, pause);
 
-  rail.addEventListener('scroll', () => paused && keepInLoop(), { passive: true });
-  ['touchstart', 'wheel', 'focusin', 'mouseenter'].forEach((type) =>
+  // Wrap the loop only once a manual scroll settles: changing scrollLeft while
+  // iOS momentum scrolling is in flight cancels the fling and makes it jump.
+  let settleTimer;
+  rail.addEventListener(
+    'scroll',
+    () => {
+      if (!paused) return;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(keepInLoop, RAIL_SETTLE_MS);
+    },
+    { passive: true },
+  );
+
+  ['touchstart', 'wheel', 'focusin'].forEach((type) =>
     rail.addEventListener(type, pause, { passive: true }),
   );
-  ['touchend', 'pointerup', 'mouseleave', 'focusout'].forEach((type) =>
+  ['touchend', 'touchcancel', 'pointerup', 'focusout', 'wheel'].forEach((type) =>
     rail.addEventListener(type, resumeLater, { passive: true }),
   );
-  rail.addEventListener('wheel', resumeLater, { passive: true });
+
+  // Hover pause is for real mice only. iOS dispatches compatibility mouse
+  // events after a tap, and a synthetic mouseenter with no matching
+  // mouseleave would otherwise leave the rail paused for good.
+  rail.addEventListener('pointerenter', (event) => {
+    if (event.pointerType === 'mouse') pause();
+  });
+  rail.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') resumeLater();
+  });
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
