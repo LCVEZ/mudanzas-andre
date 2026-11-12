@@ -73,31 +73,6 @@
   object-fit: cover;
 }
 
-.review--text {
-  justify-content: center;
-  padding-block: 1.5rem;
-}
-
-.review__initial {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin: 0.5rem 1.5rem 0.25rem;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 14%);
-  font-size: 1.5rem;
-  font-weight: 900;
-}
-
-.review--text .review__body {
-  flex: 0 1 auto;
-}
-
-.review--text p {
-  font-size: 1.1rem;
-}
-
 .review__body {
   display: flex;
   flex: 1;
