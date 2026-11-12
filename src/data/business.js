@@ -13,7 +13,7 @@ export const business = {
     short: 'Carlos Calvo 2953, CABA',
     country: 'AR',
   },
-  instagramUrl: 'https://www.instagram.com/fletes.andre/',
+  instagramUrl: 'https://www.instagram.com/mudanzas.andre/',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Fletes%20Andre%20Carlos%20Calvo%202953%20CABA',
   hours: { opens: '06:00', closes: '23:00' },
