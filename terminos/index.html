@@ -18,6 +18,18 @@
         var theme = localStorage.getItem('theme');
         if (theme) document.documentElement.dataset.theme = theme;
       } catch (e) {}
+      try {
+        var params = new URLSearchParams(location.search);
+        var intent = [location.pathname, params.get('servicio'), params.get('utm_term')]
+          .join(' ')
+          .toLowerCase();
+        var focus = /balc[oó]n|soga|ascenso/.test(intent)
+          ? 'balcon'
+          : /mudanza/.test(intent)
+            ? 'mudanza'
+            : '';
+        if (focus) document.documentElement.dataset.focus = focus;
+      } catch (e) {}
     </script>
     <script type="module" src="/src/main.js"></script>
   </head>

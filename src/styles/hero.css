@@ -76,6 +76,25 @@
   animation: pulse-ring 1.8s ease-out infinite;
 }
 
+/*
+ * Landing focus: the inline head script sets data-focus from the URL path,
+ * ?servicio= or utm_term, so paid traffic sees the copy that matches its search
+ * before first paint. Without a match the general copy is shown.
+ */
+.hero__variant--mudanza,
+.hero__variant--balcon {
+  display: none;
+}
+
+:root[data-focus] .hero__variant--general {
+  display: none;
+}
+
+:root[data-focus='mudanza'] .hero__variant--mudanza,
+:root[data-focus='balcon'] .hero__variant--balcon {
+  display: revert;
+}
+
 .h1-kicker {
   display: block;
   margin-bottom: 0.6rem;

@@ -12,6 +12,7 @@ const beasties = new Beasties({
   preloadFonts: false,
   allowRules: [
     /data-theme/,
+    /data-focus|hero__variant/,
     /^\.(site-header|brand|theme-toggle|sprite|action-bar|scroll-progress|ticker)/,
   ],
   logLevel: 'warn',
