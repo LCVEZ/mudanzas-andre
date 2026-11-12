@@ -1,8 +1,8 @@
 export const faqs = [
   {
-    question: '¿Pueden subir un sillón por el balcón?',
+    question: '¿Qué tipo de mudanzas hacen?',
     answer:
-      'Sí. Hacemos ascenso y descenso por balcón, terraza o ventana de sillones, heladeras, mesas grandes y otros muebles que no pasan por la escalera o el ascensor.',
+      'Mudanzas de casas, departamentos, locales y oficinas en CABA y GBA, de puerta a puerta, con desarmado y armado de muebles y protección para el traslado.',
   },
   {
     question: '¿El presupuesto tiene costo?',
@@ -22,6 +22,11 @@ export const faqs = [
   {
     question: '¿El personal tiene ART?',
     answer: 'Sí. Nuestro personal es permanente, está capacitado y cuenta con ART.',
+  },
+  {
+    question: '¿Pueden subir un sillón por el balcón?',
+    answer:
+      'Sí. Hacemos ascenso y descenso por balcón, terraza o ventana de sillones, heladeras, mesas grandes y otros muebles que no pasan por la escalera o el ascensor.',
   },
   {
     question: '¿Tienen guardamuebles?',
