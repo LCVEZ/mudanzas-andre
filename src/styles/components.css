@@ -526,8 +526,29 @@
 
 .lift {
   position: relative;
-  max-width: min(100%, 62svh);
+  width: min(100%, 30rem, 55svh);
   margin: 0 auto;
+}
+
+.lift__load,
+.lift__rope,
+.lift__floor {
+  animation-duration: 7s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.lift.is-playing :is(.lift__load, .lift__rope, .lift__floor) {
+  animation-play-state: running;
+}
+
+.lift__load {
+  animation-name: lift-load;
+}
+
+.lift__floor {
+  animation-name: lift-floor;
 }
 
 .lift__scene {
@@ -556,6 +577,7 @@
   fill: var(--color-accent);
   transform-box: fill-box;
   transform-origin: top;
+  animation-name: lift-rope;
 }
 
 .reviews-head {
@@ -597,7 +619,7 @@
 @property --floor {
   syntax: '<integer>';
   inherits: true;
-  initial-value: 6;
+  initial-value: 1;
 }
 
 @keyframes ticker {
@@ -607,24 +629,50 @@
 }
 
 @keyframes lift-load {
-  to {
+  0%,
+  8% {
+    transform: translateY(0);
+  }
+
+  46%,
+  62% {
     transform: translateY(-300px);
+  }
+
+  100% {
+    transform: translateY(0);
   }
 }
 
 @keyframes lift-rope {
-  to {
+  0%,
+  8% {
+    transform: scaleY(1);
+  }
+
+  46%,
+  62% {
     transform: scaleY(0.11);
+  }
+
+  100% {
+    transform: scaleY(1);
   }
 }
 
 @keyframes lift-floor {
-  from {
+  0%,
+  8% {
     --floor: 1;
   }
 
-  to {
+  46%,
+  62% {
     --floor: 6;
+  }
+
+  100% {
+    --floor: 1;
   }
 }
 
@@ -635,32 +683,6 @@
 }
 
 @supports (animation-timeline: view()) {
-  .lift {
-    view-timeline: --lift block;
-  }
-
-  .lift__load,
-  .lift__rope,
-  .lift__floor {
-    animation-duration: 1ms;
-    animation-timing-function: linear;
-    animation-fill-mode: both;
-    animation-timeline: --lift;
-    animation-range: entry 40% cover 75%;
-  }
-
-  .lift__load {
-    animation-name: lift-load;
-  }
-
-  .lift__rope {
-    animation-name: lift-rope;
-  }
-
-  .lift__floor {
-    animation-name: lift-floor;
-  }
-
   .scroll-progress {
     position: fixed;
     inset: 0 0 auto;

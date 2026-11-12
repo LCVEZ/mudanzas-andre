@@ -160,3 +160,19 @@ export function initReviewRail() {
 
   requestAnimationFrame(tick);
 }
+
+export function initLiftScene() {
+  const scene = document.querySelector('.lift');
+  if (!scene || reducedMotion.matches) return;
+
+  if (!('IntersectionObserver' in window)) {
+    scene.classList.add('is-playing');
+    return;
+  }
+
+  // Runs the loop only while the scene is on screen, so the SVG animation
+  // does not keep the main thread busy elsewhere on the page.
+  new IntersectionObserver(([entry]) => {
+    scene.classList.toggle('is-playing', entry.isIntersecting);
+  }).observe(scene);
+}
