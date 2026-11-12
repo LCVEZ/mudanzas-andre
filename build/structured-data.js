@@ -31,6 +31,14 @@ export function createStructuredData({ business, zones, faqs }) {
         },
         sameAs: [business.instagramUrl],
         areaServed,
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Servicios de mudanza',
+          itemListElement: business.services.map((name) => ({
+            '@type': 'Offer',
+            itemOffered: { '@type': 'Service', name, areaServed: 'CABA y Gran Buenos Aires' },
+          })),
+        },
       },
       {
         '@type': 'FAQPage',

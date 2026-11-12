@@ -2,7 +2,15 @@ export const business = {
   name: 'Mudanzas André',
   url: 'https://www.fletesandre.com.ar',
   description:
-    'Mudanzas, guardamuebles y ascenso y descenso de muebles por balcón, terraza o ventana en CABA y Gran Buenos Aires.',
+    'Mudanzas de casas, departamentos y oficinas en CABA y GBA, con desarmado y armado de muebles, subida por balcón y guardamuebles.',
+  services: [
+    'Mudanzas de departamentos',
+    'Mudanzas de casas',
+    'Mudanzas de oficinas y locales',
+    'Mudanzas internas',
+    'Ascenso y descenso de muebles por balcón',
+    'Guardamuebles',
+  ],
   whatsapp: '5491169356292',
   mobile: { display: '11 6935-6292', href: 'tel:+5491169356292', e164: '+5491169356292' },
   email: 'contacto@mudanzasandre.com.ar',

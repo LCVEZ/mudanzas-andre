@@ -5,6 +5,26 @@ export const faqs = [
       'Mudanzas de casas, departamentos, locales y oficinas en CABA y GBA, de puerta a puerta, con desarmado y armado de muebles y protección para el traslado.',
   },
   {
+    question: '¿Cuánto cuesta una mudanza en CABA?',
+    answer:
+      'Depende de la cantidad de muebles, la distancia, los pisos y si hace falta desarmar o subir algo por el balcón. Contanos por WhatsApp qué tenés que mover y te pasamos el presupuesto sin cargo.',
+  },
+  {
+    question: '¿Hacen mudanzas de CABA a provincia?',
+    answer:
+      'Sí. Hacemos mudanzas dentro de CABA, dentro del Gran Buenos Aires y entre CABA y las localidades del GBA donde trabajamos.',
+  },
+  {
+    question: '¿Con cuánta anticipación conviene reservar la mudanza?',
+    answer:
+      'Lo ideal es escribirnos apenas tengas la fecha. Según la disponibilidad, muchas veces podemos coordinar de un día para otro.',
+  },
+  {
+    question: '¿Qué conviene preparar antes de la mudanza?',
+    answer:
+      'Vaciar cajones y placares, guardar lo frágil en cajas cerradas y avisar en el edificio el día y el horario. Del desarmado, la protección y el traslado de los muebles nos ocupamos nosotros.',
+  },
+  {
     question: '¿El presupuesto tiene costo?',
     answer:
       'No, el presupuesto es sin cargo. Contanos por WhatsApp o desde el formulario qué necesitás mover y desde dónde hasta dónde.',
