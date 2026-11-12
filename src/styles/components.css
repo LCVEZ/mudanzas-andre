@@ -55,30 +55,6 @@
   pointer-events: none;
 }
 
-.review-rail__controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  margin-top: 1.25rem;
-}
-
-.review-rail__button {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  border: 1px solid rgb(255 255 255 / 30%);
-  border-radius: 50%;
-  background: transparent;
-  color: #fff;
-  cursor: pointer;
-  transition: background-color 0.15s ease;
-}
-
-.review-rail__button:hover {
-  background: rgb(255 255 255 / 12%);
-}
-
 .review {
   display: flex;
   flex: 0 0 min(82vw, 26rem);

@@ -105,7 +105,6 @@ export function initReviewRail() {
 
   const track = rail.firstElementChild;
   const loopWidth = () => track.scrollWidth / 2;
-  const cardStep = () => track.firstElementChild.getBoundingClientRect().width + 16;
 
   let position = 0;
   let paused = reducedMotion.matches;
@@ -154,15 +153,6 @@ export function initReviewRail() {
     rail.addEventListener(type, resumeLater, { passive: true }),
   );
   rail.addEventListener('wheel', resumeLater, { passive: true });
-
-  document.querySelectorAll('[data-rail-step]').forEach((button) =>
-    button.addEventListener('click', () => {
-      pause();
-      keepInLoop();
-      rail.scrollBy({ left: Number(button.dataset.railStep) * cardStep(), behavior: 'smooth' });
-      resumeLater();
-    }),
-  );
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

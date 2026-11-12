@@ -85,12 +85,6 @@
         <circle cx="12" cy="12" r="9" />
         <path d="M12 7v5.5l3.5 2" />
       </symbol>
-      <symbol id="i-chevron-left" viewBox="0 0 24 24">
-        <path d="m15 5-7 7 7 7" />
-      </symbol>
-      <symbol id="i-chevron-right" viewBox="0 0 24 24">
-        <path d="m9 5 7 7-7 7" />
-      </symbol>
       <symbol id="i-people" viewBox="0 0 24 24">
         <circle cx="9" cy="8" r="3.5" />
         <path
@@ -461,24 +455,6 @@
         </div>
         <div class="review-rail" data-review-rail>
           <div class="review-rail__track">{{ reviews }}{{ reviewsClone }}</div>
-        </div>
-        <div class="container review-rail__controls">
-          <button
-            class="review-rail__button"
-            type="button"
-            data-rail-step="-1"
-            aria-label="Reseña anterior"
-          >
-            <svg class="icon" aria-hidden="true"><use href="#i-chevron-left" /></svg>
-          </button>
-          <button
-            class="review-rail__button"
-            type="button"
-            data-rail-step="1"
-            aria-label="Reseña siguiente"
-          >
-            <svg class="icon" aria-hidden="true"><use href="#i-chevron-right" /></svg>
-          </button>
         </div>
       </section>
 
