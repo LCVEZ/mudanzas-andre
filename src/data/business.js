@@ -1,6 +1,6 @@
 export const business = {
   name: 'Mudanzas André',
-  url: 'https://www.fletesandre.com.ar',
+  url: 'https://mudanzasandre.com.ar',
   description:
     'Mudanzas de casas, departamentos y oficinas en CABA y GBA, con desarmado y armado de muebles, subida por balcón y guardamuebles.',
   services: [

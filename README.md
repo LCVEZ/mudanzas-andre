@@ -1,6 +1,6 @@
 # Mudanzas André
 
-Sitio web de [Mudanzas André](https://www.fletesandre.com.ar): mudanzas y ascenso de muebles por balcón, terraza o ventana en CABA y GBA. Es un sitio estático sin backend. El formulario de presupuesto arma un mensaje y lo abre en WhatsApp, por lo que no se almacenan datos personales.
+Sitio web de [Mudanzas André](https://mudanzasandre.com.ar): mudanzas y ascenso de muebles por balcón, terraza o ventana en CABA y GBA. Es un sitio estático sin backend. El formulario de presupuesto arma un mensaje y lo abre en WhatsApp, por lo que no se almacenan datos personales.
 
 ## Stack
 

@@ -1,8 +1,8 @@
 RewriteEngine On
 
 RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} !^www\. [NC]
-RewriteRule ^ https://www.fletesandre.com.ar%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} !^mudanzasandre\.com\.ar$ [NC]
+RewriteRule ^ https://mudanzasandre.com.ar%{REQUEST_URI} [L,R=301]
 
 RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
 RewriteRule ^index\.html$ / [L,R=301]
