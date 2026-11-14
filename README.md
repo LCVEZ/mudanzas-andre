@@ -59,7 +59,7 @@ Cada evento lleva un `event_id` para deduplicar con la API de Conversiones de Me
 
 ## Despliegue
 
-**Vista previa:** Cloudflare Pages, con `npm run build` como comando y `dist` como carpeta de salida. Las URL `*.pages.dev` se sirven con `noindex`.
+**Vista previa:** Cloudflare Workers con archivos estáticos (Worker `moving-company-website`, definido en `wrangler.jsonc`), con `npm run build` como comando de compilación y `npx wrangler deploy` como comando de despliegue. Las URL `*.workers.dev` y `*.pages.dev` se sirven con `noindex`, y `public/.assetsignore` evita publicar `.htaccess`.
 
 **Producción:** el flujo `Deploy to Hostinger` publica `dist/` por SSH y se ejecuta manualmente desde GitHub Actions. Usa los secretos `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_PRIVATE_KEY` y `SSH_TARGET_DIR`.
 

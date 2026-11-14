@@ -12,6 +12,7 @@ dist/
 
 # Deploy
 .netlify/
+.wrangler/
 
 # Logs
 *.log
