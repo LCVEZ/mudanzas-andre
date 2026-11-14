@@ -572,24 +572,19 @@
 }
 
 .lift__load,
-.lift__rope,
-.lift__floor {
+.lift__rope {
   animation-duration: 7s;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   animation-play-state: paused;
 }
 
-.lift.is-playing :is(.lift__load, .lift__rope, .lift__floor) {
+.lift.is-playing :is(.lift__load, .lift__rope) {
   animation-play-state: running;
 }
 
 .lift__load {
   animation-name: lift-load;
-}
-
-.lift__floor {
-  animation-name: lift-floor;
 }
 
 .lift__scene {
@@ -609,9 +604,8 @@
   font-weight: 900;
 }
 
-.lift__floor::after {
-  content: counter(floor);
-  counter-reset: floor var(--floor);
+.lift__floor {
+  font-variant-numeric: tabular-nums;
 }
 
 .lift__rope {
@@ -657,12 +651,6 @@
   animation: pulse-ring 2.4s ease-out infinite;
 }
 
-@property --floor {
-  syntax: '<integer>';
-  inherits: true;
-  initial-value: 1;
-}
-
 @keyframes ticker {
   to {
     transform: translateX(-50%);
@@ -698,22 +686,6 @@
 
   100% {
     transform: scaleY(1);
-  }
-}
-
-@keyframes lift-floor {
-  0%,
-  8% {
-    --floor: 1;
-  }
-
-  46%,
-  62% {
-    --floor: 6;
-  }
-
-  100% {
-    --floor: 1;
   }
 }
 

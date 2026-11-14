@@ -184,12 +184,45 @@ export function initReviewRail() {
   requestAnimationFrame(tick);
 }
 
+const LIFT_GROUND_FLOOR = 1;
+const LIFT_TOP_FLOOR = 6;
+const LIFT_RISE_PX = 300;
+
+// The floor badge follows the load's actual position on screen. Animating a
+// registered custom property inside a CSS counter is not reliable in Safari,
+// which skipped from 1 to 6 instead of counting each floor.
+function trackLiftFloor(scene) {
+  const load = scene.querySelector('.lift__load');
+  const label = scene.querySelector('.lift__floor');
+  if (!load || !label) return () => {};
+
+  const floors = LIFT_TOP_FLOOR - LIFT_GROUND_FLOOR;
+  let frame = 0;
+
+  const update = () => {
+    const { transform } = getComputedStyle(load);
+    const rise = transform === 'none' ? 0 : -new DOMMatrixReadOnly(transform).m42;
+    const progress = Math.min(Math.max(rise / LIFT_RISE_PX, 0), 1);
+    const floor = String(LIFT_GROUND_FLOOR + Math.round(progress * floors));
+    if (label.textContent !== floor) label.textContent = floor;
+    frame = requestAnimationFrame(update);
+  };
+
+  return (playing) => {
+    cancelAnimationFrame(frame);
+    if (playing) frame = requestAnimationFrame(update);
+  };
+}
+
 export function initLiftScene() {
   const scene = document.querySelector('.lift');
   if (!scene || reducedMotion.matches) return;
 
+  const followFloor = trackLiftFloor(scene);
+
   if (!('IntersectionObserver' in window)) {
     scene.classList.add('is-playing');
+    followFloor(true);
     return;
   }
 
@@ -197,5 +230,6 @@ export function initLiftScene() {
   // does not keep the main thread busy elsewhere on the page.
   new IntersectionObserver(([entry]) => {
     scene.classList.toggle('is-playing', entry.isIntersecting);
+    followFloor(entry.isIntersecting);
   }).observe(scene);
 }
