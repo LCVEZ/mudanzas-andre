@@ -60,7 +60,9 @@ export function initSmoothLinks() {
 
 const RAIL_SPEED_PX_PER_S = 30;
 const RAIL_RESUME_DELAY_MS = 4000;
-const RAIL_SETTLE_MS = 150;
+const RAIL_FRICTION_MS = 325;
+const RAIL_MIN_VELOCITY = 0.02;
+const RAIL_VELOCITY_WINDOW_MS = 100;
 
 function preloadRailImages(rail) {
   const observer = new IntersectionObserver(
@@ -76,51 +78,42 @@ function preloadRailImages(rail) {
   observer.observe(rail);
 }
 
-function enableMouseDrag(rail, onDrag) {
-  let startX = 0;
-  let startScroll = 0;
-
-  rail.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'mouse') return;
-    event.preventDefault();
-    startX = event.clientX;
-    startScroll = rail.scrollLeft;
-    rail.classList.add('is-dragging');
-    rail.setPointerCapture(event.pointerId);
-    onDrag();
-  });
-
-  rail.addEventListener('pointermove', (event) => {
-    if (!rail.classList.contains('is-dragging')) return;
-    rail.scrollLeft = startScroll - (event.clientX - startX);
-  });
-
-  const stop = () => rail.classList.remove('is-dragging');
-  rail.addEventListener('pointerup', stop);
-  rail.addEventListener('pointercancel', stop);
-}
-
+// The rail is positioned with a transform instead of native overflow
+// scrolling. Native scrolling cannot wrap seamlessly across engines: Safari
+// and Firefox rubber-band at the edges, reset momentum when scrollLeft is
+// written mid-fling and expose the end of the duplicated track. Driving the
+// offset from one place gives the same endless loop, in both directions, on
+// every browser and input (mouse, touch, trackpad).
 export function initReviewRail() {
   const rail = document.querySelector('[data-review-rail]');
   if (!rail) return;
 
   const track = rail.firstElementChild;
-  const loopWidth = () => track.scrollWidth / 2;
+  const cards = track.children;
+  const half = cards.length / 2;
 
-  let position = 0;
-  let paused = reducedMotion.matches;
+  // Distance between a card and its clone: one full copy plus its gap.
+  let period = 0;
+  const measure = () => {
+    period = half ? cards[half].offsetLeft - cards[0].offsetLeft : 0;
+  };
+
+  let offset = 0;
+  let velocity = 0;
+  let autoplay = !reducedMotion.matches;
   let visible = false;
   let lastFrame = performance.now();
   let resumeTimer;
+  let drag = null;
 
-  const keepInLoop = () => {
-    const width = loopWidth();
-    if (rail.scrollLeft >= width) rail.scrollLeft -= width;
-    else if (rail.scrollLeft < 1) rail.scrollLeft += width;
+  const render = () => {
+    if (period > 0) offset = ((offset % period) + period) % period;
+    const ratio = window.devicePixelRatio || 1;
+    track.style.transform = `translate3d(${-Math.round(offset * ratio) / ratio}px, 0, 0)`;
   };
 
-  const pause = () => {
-    paused = true;
+  const hold = () => {
+    autoplay = false;
     clearTimeout(resumeTimer);
   };
 
@@ -128,54 +121,104 @@ export function initReviewRail() {
     clearTimeout(resumeTimer);
     if (reducedMotion.matches) return;
     resumeTimer = setTimeout(() => {
-      position = rail.scrollLeft;
-      paused = false;
+      autoplay = true;
     }, RAIL_RESUME_DELAY_MS);
   };
 
   const tick = (now) => {
     const elapsed = Math.min(now - lastFrame, 64);
     lastFrame = now;
-    if (visible && !paused) {
-      position = (position + (RAIL_SPEED_PX_PER_S * elapsed) / 1000) % loopWidth();
-      const next = Math.round(position);
-      if (next !== rail.scrollLeft) rail.scrollLeft = next;
+
+    if (visible && !drag) {
+      if (velocity !== 0) {
+        offset += velocity * elapsed;
+        velocity *= Math.exp(-elapsed / RAIL_FRICTION_MS);
+        if (Math.abs(velocity) < RAIL_MIN_VELOCITY) {
+          velocity = 0;
+          resumeLater();
+        }
+        render();
+      } else if (autoplay) {
+        offset += (RAIL_SPEED_PX_PER_S * elapsed) / 1000;
+        render();
+      }
     }
     requestAnimationFrame(tick);
   };
 
-  preloadRailImages(rail);
-  enableMouseDrag(rail, pause);
+  // Drag with mouse, pen or finger. touch-action: pan-y keeps vertical page
+  // scrolling with the browser; horizontal gestures arrive as pointer events.
+  rail.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    if (event.pointerType === 'mouse') event.preventDefault();
+    hold();
+    velocity = 0;
+    drag = { id: event.pointerId, x: event.clientX, samples: [] };
+    rail.setPointerCapture(event.pointerId);
+    rail.classList.add('is-dragging');
+  });
 
-  // Wrap the loop only once a manual scroll settles: changing scrollLeft while
-  // iOS momentum scrolling is in flight cancels the fling and makes it jump.
-  let settleTimer;
+  rail.addEventListener('pointermove', (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const delta = event.clientX - drag.x;
+    drag.x = event.clientX;
+    offset -= delta;
+    drag.samples.push({ time: event.timeStamp, delta });
+    render();
+  });
+
+  const release = (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const recent = drag.samples.filter(
+      (sample) => event.timeStamp - sample.time <= RAIL_VELOCITY_WINDOW_MS,
+    );
+    if (event.type === 'pointerup' && recent.length > 1) {
+      const span = Math.max(event.timeStamp - recent[0].time, 16);
+      velocity = -recent.reduce((sum, sample) => sum + sample.delta, 0) / span;
+    }
+    drag = null;
+    rail.classList.remove('is-dragging');
+    if (velocity === 0) resumeLater();
+  };
+  rail.addEventListener('pointerup', release);
+  rail.addEventListener('pointercancel', release);
+
+  // Horizontal trackpad swipes and shift + wheel move the rail; vertical
+  // wheel input is left alone so the page keeps scrolling.
   rail.addEventListener(
-    'scroll',
-    () => {
-      if (!paused) return;
-      clearTimeout(settleTimer);
-      settleTimer = setTimeout(keepInLoop, RAIL_SETTLE_MS);
+    'wheel',
+    (event) => {
+      let { deltaX, deltaY } = event;
+      if (event.shiftKey && deltaX === 0) [deltaX, deltaY] = [deltaY, 0];
+      if (Math.abs(deltaX) <= Math.abs(deltaY)) return;
+      event.preventDefault();
+      hold();
+      velocity = 0;
+      offset += event.deltaMode === WheelEvent.DOM_DELTA_LINE ? deltaX * 16 : deltaX;
+      render();
+      resumeLater();
     },
-    { passive: true },
-  );
-
-  ['touchstart', 'wheel', 'focusin'].forEach((type) =>
-    rail.addEventListener(type, pause, { passive: true }),
-  );
-  ['touchend', 'touchcancel', 'pointerup', 'focusout', 'wheel'].forEach((type) =>
-    rail.addEventListener(type, resumeLater, { passive: true }),
+    { passive: false },
   );
 
   // Hover pause is for real mice only. iOS dispatches compatibility mouse
   // events after a tap, and a synthetic mouseenter with no matching
   // mouseleave would otherwise leave the rail paused for good.
   rail.addEventListener('pointerenter', (event) => {
-    if (event.pointerType === 'mouse') pause();
+    if (event.pointerType === 'mouse') hold();
   });
   rail.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse') resumeLater();
+    if (event.pointerType === 'mouse' && !drag) resumeLater();
   });
+
+  measure();
+  render();
+  new ResizeObserver(() => {
+    measure();
+    render();
+  }).observe(track);
+
+  preloadRailImages(rail);
 
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;

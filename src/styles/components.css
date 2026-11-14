@@ -29,15 +29,10 @@
 }
 
 .review-rail {
-  overflow-x: auto;
+  overflow: hidden;
   padding-block: 0.5rem;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
   cursor: grab;
-}
-
-.review-rail::-webkit-scrollbar {
-  display: none;
+  touch-action: pan-y;
 }
 
 .review-rail.is-dragging {
@@ -49,6 +44,7 @@
   display: flex;
   gap: 1rem;
   width: max-content;
+  will-change: transform;
 }
 
 .review-rail__track img {
