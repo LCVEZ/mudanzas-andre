@@ -557,6 +557,11 @@
   white-space: nowrap;
 }
 
+.ticker__track .ticker__dot {
+  padding-inline: 0;
+  color: var(--color-accent);
+}
+
 .scroll-progress {
   display: none;
 }

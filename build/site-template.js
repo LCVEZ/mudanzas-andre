@@ -16,10 +16,17 @@ const renderFaqs = () =>
 
 const renderZones = (names) => names.map((name) => `<li>${name}</li>`).join('');
 
+const tickerHighlights = [
+  'Mudanzas de 1, 2 y 3 ambientes',
+  'Subimos y bajamos muebles y electrodomésticos por balcón',
+];
+
+// Repeated so a single copy of the track is wider than large viewports; the
+// markup renders it twice for the seamless CSS loop.
 const renderTicker = () =>
-  [...zones.CABA, ...zones.GBA]
-    .filter((_, index) => index % 4 === 0)
-    .map((name) => `<span>${name}</span>`)
+  Array.from({ length: 3 }, () => tickerHighlights)
+    .flat()
+    .map((text) => `<span>${text}</span><span class="ticker__dot">•</span>`)
     .join('');
 
 const stars = '<svg class="icon"><use href="#i-star" /></svg>'.repeat(5);
@@ -63,7 +70,7 @@ const tokens = {
   year: String(new Date().getFullYear()),
   zonesCaba: renderZones(zones.CABA),
   zonesGba: renderZones(zones.GBA),
-  zonesTicker: renderTicker(),
+  highlightsTicker: renderTicker(),
 };
 
 export function siteTemplate() {
